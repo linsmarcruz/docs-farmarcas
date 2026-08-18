@@ -377,6 +377,7 @@
     color: var(--muted);
     white-space: nowrap;
   }
+  td.k.opt { opacity: 0.62; }
 
   /* ---------- decisões ---------- */
 
@@ -736,7 +737,7 @@
 
   <section>
     <h2>Identificação</h2>
-    <p class="say">Uma chamada abre o atendimento com <b>quem é o cliente e quem está atendendo</b>. É ela que dispara a consulta.</p>
+    <p class="say">Uma chamada abre o atendimento. O <b>CPF é obrigatório</b> — é ele que dispara a consulta. O <b>vendedor é opcional</b>: quando vem, enriquece o atendimento.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
@@ -789,7 +790,7 @@
         </svg>
       </div>
       <figcaption>
-        Cliente e vendedor chegam juntos porque servem ao mesmo momento: abrir o atendimento. O vendedor não muda a tela — ele <b>carimba o atendimento</b>, e é isso que transforma "quantas sugestões foram exibidas" em <b>quem usa e quem converte</b>. Sem o carimbo, o número existe mas não tem dono.
+        Cliente e vendedor chegam juntos porque servem ao mesmo momento: abrir o atendimento. O vendedor é <b>opcional</b> e não muda a tela — quando vem, ele <b>carimba o atendimento</b>, e é isso que transforma "quantas sugestões foram exibidas" em <b>quem usa e quem converte</b>. Sem o carimbo, o número existe mas não tem dono.
       </figcaption>
     </figure>
 
@@ -797,17 +798,17 @@
 <pre>POST 127.0.0.1/identificacao   <i>← endereço em definição</i>
 
 <b>{
-  "seller":   { "id": 42, "name": "Ana Souza" },
-  "customer": { "cpf": "12345678901" }
+  "customer": { "cpf": "12345678901" },
+  "seller":   { "id": 42, "name": "Ana Souza" }
 }</b></pre>
 
     <div class="t-scroll">
       <table>
         <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Descrição</th></tr></thead>
         <tbody>
-          <tr><td class="f">seller.id</td><td class="k">Integer</td><td class="k">Sim</td><td>Identificador único do vendedor</td></tr>
-          <tr><td class="f">seller.name</td><td class="k">String</td><td class="k">Sim</td><td>Nome do vendedor</td></tr>
           <tr><td class="f">customer.cpf</td><td class="k">String</td><td class="k">Sim</td><td>CPF válido — 11 dígitos, só números</td></tr>
+          <tr><td class="f">seller.id</td><td class="k">Integer</td><td class="k opt">Não</td><td>Identificador único do vendedor</td></tr>
+          <tr><td class="f">seller.name</td><td class="k">String</td><td class="k opt">Não</td><td>Nome do vendedor</td></tr>
         </tbody>
       </table>
     </div>
