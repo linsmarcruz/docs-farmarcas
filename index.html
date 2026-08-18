@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Integração do CRM Radar com sistemas de PDV / Orçamento Balcão: API local no aplicativo existente, três chamadas e contratos de payload.">
+<meta name="description" content="Integração do CRM Radar com sistemas de PDV / Orçamento Balcão: API local no aplicativo existente, duas chamadas e contratos de payload.">
 <title>Integração com PDV / Orçamento Balcão — CRM Radar</title>
 <style>
   /* Documento de tema único, escuro por decisão de projeto:
@@ -495,7 +495,7 @@
       </div>
       <div class="glass">
         <span class="badge brand tag">Proposta</span>
-        <p>O CRM Radar, que já existe, expõe uma <b>API local</b>. O PDV / Orçamento Balcão a chama três vezes: CPF, vendedor e itens da cesta.</p>
+        <p>O CRM Radar, que já existe, expõe uma <b>API local</b>. O PDV / Orçamento Balcão a chama <b>duas vezes</b>: identificação e itens da cesta.</p>
       </div>
     </div>
 
@@ -577,12 +577,12 @@
 
   <section>
     <h2>Como funcionaria</h2>
-    <p class="say">Três chamadas, uma responsabilidade cada: quem atende, quem é o cliente, o que entra na cesta.</p>
+    <p class="say">Duas chamadas: uma abre o atendimento, a outra acompanha a cesta sendo montada.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
         <svg viewBox="0 0 980 330" role="img"
-             aria-label="Linha do tempo de um atendimento em duas faixas. No PDV: início do turno envia o vendedor, o CPF digitado abre o atendimento, e cada item inserido envia os itens da cesta. No painel do CRM Radar: nada muda com o vendedor, o perfil e histórico aparecem com o CPF, e as sugestões aparecem e se refinam a cada item.">
+             aria-label="Linha do tempo de um atendimento em duas faixas. No PDV: o CPF digitado dispara a chamada de identificação, que leva cliente e vendedor juntos; depois, cada item inserido envia os itens da cesta. No painel do CRM Radar: perfil e histórico aparecem na identificação, e as sugestões aparecem e se refinam a cada item.">
           <defs>
             <marker id="tl-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
@@ -594,48 +594,40 @@
 
           <text class="eyebrow" x="24" y="38">PDV / ORÇAMENTO BALCÃO</text>
           <rect class="n-neutral" x="24" y="48" width="932" height="58" rx="10"/>
-          <text class="lbl" x="190" y="83" text-anchor="middle">início do turno</text>
-          <text class="lbl" x="400" y="83" text-anchor="middle">CPF digitado</text>
-          <text class="lbl" x="620" y="83" text-anchor="middle">item na cesta</text>
-          <text class="lbl" x="820" y="83" text-anchor="middle">mais um item</text>
+          <text class="lbl" x="230" y="83" text-anchor="middle">CPF digitado</text>
+          <text class="lbl" x="520" y="83" text-anchor="middle">item na cesta</text>
+          <text class="lbl" x="790" y="83" text-anchor="middle">mais um item</text>
 
-          <circle class="arrowhd" cx="190" cy="106" r="3.5"/>
-          <line class="wire" x1="190" y1="112" x2="190" y2="198"/>
-          <line class="pulse" x1="190" y1="112" x2="190" y2="198" marker-end="url(#tl-a)"/>
-          <text class="lbl" x="202" y="146">vendedor</text>
-          <text class="lbl-soft" x="202" y="162">quem está atendendo</text>
+          <circle class="arrowhd" cx="230" cy="106" r="3.5"/>
+          <line class="wire" x1="230" y1="112" x2="230" y2="198"/>
+          <line class="pulse" x1="230" y1="112" x2="230" y2="198" marker-end="url(#tl-a)"/>
+          <text class="lbl" x="242" y="146">identificação</text>
+          <text class="lbl-soft" x="242" y="162">cliente + vendedor</text>
 
-          <circle class="arrowhd" cx="400" cy="106" r="3.5"/>
-          <line class="wire" x1="400" y1="112" x2="400" y2="198"/>
-          <line class="pulse" x1="400" y1="112" x2="400" y2="198" marker-end="url(#tl-a)"/>
-          <text class="lbl" x="412" y="146">CPF</text>
-          <text class="lbl-soft" x="412" y="162">abre o atendimento</text>
+          <circle class="arrowhd" cx="520" cy="106" r="3.5"/>
+          <line class="wire" x1="520" y1="112" x2="520" y2="198"/>
+          <line class="pulse" x1="520" y1="112" x2="520" y2="198" marker-end="url(#tl-a)"/>
+          <text class="lbl" x="532" y="146">itens da cesta</text>
+          <text class="lbl-soft" x="532" y="162">dados da venda</text>
 
-          <circle class="arrowhd" cx="620" cy="106" r="3.5"/>
-          <line class="wire" x1="620" y1="112" x2="620" y2="198"/>
-          <line class="pulse" x1="620" y1="112" x2="620" y2="198" marker-end="url(#tl-a)"/>
-          <text class="lbl" x="632" y="146">itens da cesta</text>
-          <text class="lbl-soft" x="632" y="162">dados da venda</text>
-
-          <circle class="arrowhd" cx="820" cy="106" r="3.5"/>
-          <line class="wire" x1="820" y1="112" x2="820" y2="198"/>
-          <line class="pulse" x1="820" y1="112" x2="820" y2="198" marker-end="url(#tl-a)"/>
-          <text class="lbl" x="832" y="146">itens da cesta</text>
-          <text class="lbl-soft" x="832" y="162">cesta atualizada</text>
+          <circle class="arrowhd" cx="790" cy="106" r="3.5"/>
+          <line class="wire" x1="790" y1="112" x2="790" y2="198"/>
+          <line class="pulse" x1="790" y1="112" x2="790" y2="198" marker-end="url(#tl-a)"/>
+          <text class="lbl" x="802" y="146">itens da cesta</text>
+          <text class="lbl-soft" x="802" y="162">cesta atualizada</text>
 
           <text class="eyebrow eyebrow-b" x="24" y="194">CRM RADAR · PAINEL</text>
           <rect class="n-brand" x="24" y="206" width="932" height="58" rx="10"/>
-          <text class="lbl-soft" x="190" y="241" text-anchor="middle">nada muda na tela</text>
-          <text class="lbl" x="400" y="241" text-anchor="middle">perfil e histórico</text>
-          <text class="lbl" x="620" y="241" text-anchor="middle">sugestões</text>
-          <text class="lbl" x="820" y="241" text-anchor="middle">sugestões refinadas</text>
+          <text class="lbl" x="230" y="241" text-anchor="middle">perfil e histórico</text>
+          <text class="lbl" x="520" y="241" text-anchor="middle">sugestões</text>
+          <text class="lbl" x="790" y="241" text-anchor="middle">sugestões refinadas</text>
 
           <line class="measure" x1="24" y1="292" x2="946" y2="292" marker-end="url(#tl-t)"/>
           <text class="lbl-note" x="24" y="314">TEMPO DO ATENDIMENTO</text>
         </svg>
       </div>
       <figcaption>
-        As duas primeiras chamadas acontecem uma vez por atendimento. A terceira se repete: <b>cada item inserido reenvia a cesta</b>, e a sugestão se refina conforme a compra é montada.
+        A identificação acontece uma vez por atendimento. A segunda chamada se repete: <b>cada item inserido reenvia a cesta</b>, e a sugestão se refina conforme a compra é montada.
       </figcaption>
     </figure>
 
@@ -657,8 +649,6 @@
       </div>
     </div>
 
-    <div class="call-tag"><span class="badge cyan">Chamada 1</span><span>CPF — abre o atendimento</span></div>
-    <pre>POST 127.0.0.1/cpf   <b>{ "customer": { "cpf": "12345678901" } }</b></pre>
   </section>
 
   <section>
@@ -668,7 +658,7 @@
     <figure class="glass">
       <div class="fig-scroll">
         <svg viewBox="0 0 720 760" role="img"
-             aria-label="O CPF desce do sistema de PDV ou Orçamento Balcão para a API local do CRM Radar e daí para o painel, tudo dentro do computador do caixa. A API local e o painel são partes do mesmo aplicativo. A borda da máquina tem uma única abertura, por onde o painel consulta a nuvem da Farmarcas.">
+             aria-label="A identificação desce do sistema de PDV ou Orçamento Balcão para a API local do CRM Radar e daí para o painel, tudo dentro do computador do caixa. A API local e o painel são partes do mesmo aplicativo. A borda da máquina tem uma única abertura, por onde o painel consulta a nuvem da Farmarcas.">
           <defs>
             <marker id="ar-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
@@ -691,7 +681,7 @@
 
           <line class="wire" x1="360" y1="204" x2="360" y2="268"/>
           <line class="pulse" x1="360" y1="204" x2="360" y2="268" marker-end="url(#ar-a)"/>
-          <text class="lbl" x="390" y="230">CPF do cliente</text>
+          <text class="lbl" x="390" y="230">identificação</text>
           <text class="lbl-soft" x="390" y="248">resposta sem dados</text>
 
           <path class="bracket" d="M176 272 H164 V552 H176"/>
@@ -745,13 +735,13 @@
   </section>
 
   <section>
-    <h2>Vendedor</h2>
-    <p class="say">Enviada uma vez, no início do atendimento. Não muda nada na tela — existe para responder <b>quem está usando e quem está convertendo</b>.</p>
+    <h2>Identificação</h2>
+    <p class="say">Uma chamada abre o atendimento com <b>quem é o cliente e quem está atendendo</b>. É ela que dispara a consulta.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
         <svg viewBox="0 0 980 300" role="img"
-             aria-label="A chamada do vendedor carimba o atendimento aberto com a identidade de quem atende. Tudo o que acontece depois — perfil pelo CPF e sugestões pela cesta — passa a carregar essa atribuição, o que consolida uma leitura de uso e conversão por vendedor.">
+             aria-label="A chamada de identificação carimba o atendimento com o cliente e com quem atende. Tudo o que acontece depois — perfil pelo CPF e sugestões pela cesta — passa a carregar essa atribuição, o que consolida uma leitura de uso e conversão por vendedor.">
           <defs>
             <marker id="vd-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
@@ -764,14 +754,14 @@
             <circle cx="8" cy="5" r="3.4"/>
             <path d="M2 16 a6 6 0 0 1 12 0"/>
           </g>
-          <text class="eyebrow eyebrow-b" x="96" y="132">CHAMADA 2</text>
-          <text class="title" x="96" y="154">Vendedor</text>
-          <text class="sub" x="96" y="174">id + nome</text>
+          <text class="eyebrow eyebrow-b" x="96" y="132">CHAMADA 1</text>
+          <text class="title" x="96" y="154">Identificação</text>
+          <text class="sub" x="96" y="174">cliente + vendedor</text>
 
           <line class="wire" x1="240" y1="152" x2="334" y2="152"/>
           <line class="pulse" x1="240" y1="152" x2="334" y2="152" marker-end="url(#vd-a)"/>
-          <text class="lbl" x="287" y="122" text-anchor="middle">carimba</text>
-          <text class="lbl-soft" x="287" y="138" text-anchor="middle">o atendimento</text>
+          <text class="lbl" x="287" y="122" text-anchor="middle">abre e</text>
+          <text class="lbl-soft" x="287" y="138" text-anchor="middle">carimba</text>
 
           <rect class="n-neutral" x="340" y="52" width="272" height="200" rx="12"/>
           <text class="eyebrow" x="360" y="82">ATENDIMENTO ABERTO</text>
@@ -779,7 +769,7 @@
           <rect class="n-brand" x="360" y="120" width="152" height="24" rx="12"/>
           <text class="lbl-note" x="436" y="136" text-anchor="middle">ANA SOUZA · #42</text>
           <path class="wire" d="M360 166 H592" stroke-dasharray="4 4" stroke-width="1"/>
-          <text class="lbl-soft" x="360" y="192">CPF → perfil e histórico</text>
+          <text class="lbl-soft" x="360" y="192">cliente identificado pelo CPF</text>
           <text class="lbl-soft" x="360" y="218">cesta → sugestões</text>
 
           <line class="wire" x1="618" y1="152" x2="722" y2="152"/>
@@ -799,14 +789,17 @@
         </svg>
       </div>
       <figcaption>
-        A chamada não muda a tela — ela <b>carimba o atendimento</b>. Tudo o que vem depois passa a carregar quem atendeu, e é isso que transforma "quantas sugestões foram exibidas" em <b>quem usa e quem converte</b>. Sem esse carimbo, o número existe mas não tem dono.
+        Cliente e vendedor chegam juntos porque servem ao mesmo momento: abrir o atendimento. O vendedor não muda a tela — ele <b>carimba o atendimento</b>, e é isso que transforma "quantas sugestões foram exibidas" em <b>quem usa e quem converte</b>. Sem o carimbo, o número existe mas não tem dono.
       </figcaption>
     </figure>
 
-    <div class="call-tag"><span class="badge cyan">Chamada 2</span><span>Vendedor — no início do atendimento</span></div>
-    <pre>POST 127.0.0.1/vendedor   <i>← endereço em definição</i>
+    <div class="call-tag"><span class="badge cyan">Chamada 1</span><span>Identificação — ao capturar o CPF</span></div>
+<pre>POST 127.0.0.1/identificacao   <i>← endereço em definição</i>
 
-<b>{ "seller": { "id": 42, "name": "Ana Souza" } }</b></pre>
+<b>{
+  "seller":   { "id": 42, "name": "Ana Souza" },
+  "customer": { "cpf": "12345678901" }
+}</b></pre>
 
     <div class="t-scroll">
       <table>
@@ -814,6 +807,7 @@
         <tbody>
           <tr><td class="f">seller.id</td><td class="k">Integer</td><td class="k">Sim</td><td>Identificador único do vendedor</td></tr>
           <tr><td class="f">seller.name</td><td class="k">String</td><td class="k">Sim</td><td>Nome do vendedor</td></tr>
+          <tr><td class="f">customer.cpf</td><td class="k">String</td><td class="k">Sim</td><td>CPF válido — 11 dígitos, só números</td></tr>
         </tbody>
       </table>
     </div>
@@ -878,7 +872,7 @@
       </figcaption>
     </figure>
 
-    <div class="call-tag"><span class="badge cyan">Chamada 3</span><span>Itens da cesta — a cada item inserido</span></div>
+    <div class="call-tag"><span class="badge cyan">Chamada 2</span><span>Itens da cesta — a cada item inserido</span></div>
     <pre>POST 127.0.0.1/cesta   <i>← endereço em definição</i>
 
 <b>{
