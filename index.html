@@ -742,12 +742,12 @@
 
   <section>
     <h2>Identificação</h2>
-    <p class="say">Uma chamada abre o atendimento. O <b>CPF é obrigatório</b> — é ele que dispara a consulta. O <b>vendedor é opcional</b> e, nesta entrega, apenas fica guardado.</p>
+    <p class="say">Uma chamada abre o atendimento com <b>a loja e o cliente</b> — ambos obrigatórios. O <b>vendedor é opcional</b> e, nesta entrega, apenas fica guardado.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
         <svg viewBox="0 0 980 336" role="img"
-             aria-label="A identificação abre o atendimento com o CPF, obrigatório, e opcionalmente com o vendedor. O atendimento aberto alimenta o painel, que consulta e mostra perfil e histórico — é o que esta entrega faz. A leitura por vendedor, derivada do mesmo dado, é próxima etapa.">
+             aria-label="A identificação abre o atendimento com o CNPJ da loja e o CPF do cliente, ambos obrigatórios, e opcionalmente com o vendedor. O atendimento aberto alimenta o painel, que consulta e mostra perfil e histórico — é o que esta entrega faz. A leitura por vendedor, derivada do mesmo dado, é próxima etapa.">
           <defs>
             <marker id="vd-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
@@ -765,7 +765,7 @@
           </g>
           <text class="eyebrow eyebrow-b" x="96" y="152">CHAMADA 1</text>
           <text class="title" x="96" y="176">Identificação</text>
-          <text class="sub" x="96" y="196">CPF obrigatório</text>
+          <text class="sub" x="96" y="196">loja + CPF obrigatórios</text>
           <text class="sub" x="96" y="214">vendedor opcional</text>
 
           <line class="wire" x1="244" y1="177" x2="330" y2="177"/>
@@ -775,7 +775,7 @@
           <rect class="n-neutral" x="336" y="104" width="224" height="146" rx="12"/>
           <text class="eyebrow" x="356" y="134">ATENDIMENTO ABERTO</text>
           <text class="title" x="356" y="158">Atendimento em curso</text>
-          <text class="sub" x="356" y="180">cliente identificado pelo CPF</text>
+          <text class="sub" x="356" y="180">loja e cliente identificados</text>
           <rect class="n-future" x="356" y="196" width="152" height="24" rx="12"/>
           <text class="lbl-note" x="432" y="212" text-anchor="middle">ANA SOUZA · #42</text>
           <text class="sub" x="356" y="238">vendedor guardado, não lido</text>
@@ -806,6 +806,7 @@
 <pre>POST 127.0.0.1/identificacao   <i>← endereço em definição</i>
 
 <b>{
+  "store":    { "cnpj": "12345678000190" },
   "customer": { "cpf": "12345678901" },
   "seller":   { "id": 42, "name": "Ana Souza" }
 }</b></pre>
@@ -814,6 +815,7 @@
       <table>
         <thead><tr><th>Campo</th><th>Tipo</th><th>Obrig.</th><th>Descrição</th></tr></thead>
         <tbody>
+          <tr><td class="f">store.cnpj</td><td class="k">String</td><td class="k">Sim</td><td>CNPJ da loja — 14 dígitos, só números</td></tr>
           <tr><td class="f">customer.cpf</td><td class="k">String</td><td class="k">Sim</td><td>CPF válido — 11 dígitos, só números</td></tr>
           <tr><td class="f">seller.id</td><td class="k">Integer</td><td class="k opt">Não</td><td>Identificador único do vendedor</td></tr>
           <tr><td class="f">seller.name</td><td class="k">String</td><td class="k opt">Não</td><td>Nome do vendedor</td></tr>
