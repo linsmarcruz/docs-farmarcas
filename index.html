@@ -402,6 +402,11 @@
   .n-neutral { fill: rgba(255,255,255,0.045); stroke: var(--line-strong); stroke-width: 1; }
   .n-brand   { fill: var(--brand-bg); stroke: var(--brand); stroke-width: 1.5; }
   .n-cyan    { fill: var(--cyan-bg);  stroke: var(--cyan);  stroke-width: 1.3; }
+  .n-future  { fill: rgba(255,255,255,0.018); stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 5 4; }
+  .wire-future { stroke: var(--line-strong); stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; stroke-linecap: round; }
+  .head-future { fill: var(--line-strong); }
+  .title-future { fill: var(--ink-soft); font-family: var(--f-head); font-size: 15px; font-weight: 620; opacity: 0.72; }
+  .divider   { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 5; fill: none; }
 
   .c-neutral { fill: rgba(255,255,255,0.07); }
   .c-brand   { fill: rgba(180,140,255,0.22); }
@@ -492,7 +497,7 @@
       </div>
       <div class="glass">
         <span class="badge cyan tag">Objetivo</span>
-        <p>A recomendação chega ao operador <b>sem digitação nenhuma</b> — e considera a venda em curso, não apenas o histórico do cliente.</p>
+        <p>A recomendação chega ao operador <b>sem digitação nenhuma</b>. E o canal por onde a cesta chega fica aberto, para a sugestão considerar a venda em curso depois.</p>
       </div>
       <div class="glass">
         <span class="badge brand tag">Proposta</span>
@@ -583,7 +588,7 @@
     <figure class="glass wide">
       <div class="fig-scroll">
         <svg viewBox="0 0 980 330" role="img"
-             aria-label="Linha do tempo de um atendimento em duas faixas. No PDV: o CPF digitado dispara a chamada de identificação, que leva cliente e vendedor juntos; depois, cada item inserido envia os itens da cesta. No painel do CRM Radar: perfil e histórico aparecem na identificação, e as sugestões aparecem e se refinam a cada item.">
+             aria-label="Linha do tempo de um atendimento em duas faixas. No PDV: o CPF digitado dispara a chamada de identificação, que leva cliente e vendedor juntos; depois, cada item inserido envia os itens da cesta. No painel do CRM Radar: perfil e histórico aparecem na identificação, e a cesta é apenas registrada a cada item.">
           <defs>
             <marker id="tl-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
@@ -617,18 +622,18 @@
           <text class="lbl" x="802" y="146">itens da cesta</text>
           <text class="lbl-soft" x="802" y="162">cesta atualizada</text>
 
-          <text class="eyebrow eyebrow-b" x="24" y="194">CRM RADAR · PAINEL</text>
+          <text class="eyebrow eyebrow-b" x="24" y="194">CRM RADAR</text>
           <rect class="n-brand" x="24" y="206" width="932" height="58" rx="10"/>
-          <text class="lbl" x="230" y="241" text-anchor="middle">perfil e histórico</text>
-          <text class="lbl" x="520" y="241" text-anchor="middle">sugestões</text>
-          <text class="lbl" x="790" y="241" text-anchor="middle">sugestões refinadas</text>
+          <text class="lbl" x="230" y="241" text-anchor="middle">perfil e histórico na tela</text>
+          <text class="lbl-soft" x="520" y="241" text-anchor="middle">cesta registrada</text>
+          <text class="lbl-soft" x="790" y="241" text-anchor="middle">cesta atualizada</text>
 
           <line class="measure" x1="24" y1="292" x2="946" y2="292" marker-end="url(#tl-t)"/>
           <text class="lbl-note" x="24" y="314">TEMPO DO ATENDIMENTO</text>
         </svg>
       </div>
       <figcaption>
-        A identificação acontece uma vez por atendimento. A segunda chamada se repete: <b>cada item inserido reenvia a cesta</b>, e a sugestão se refina conforme a compra é montada.
+        A identificação acontece uma vez por atendimento e é ela que muda a tela. A segunda se repete: <b>cada item inserido reenvia a cesta</b>, que o CRM Radar registra sem alterar o que o operador vê.
       </figcaption>
     </figure>
 
@@ -737,61 +742,64 @@
 
   <section>
     <h2>Identificação</h2>
-    <p class="say">Uma chamada abre o atendimento. O <b>CPF é obrigatório</b> — é ele que dispara a consulta. O <b>vendedor é opcional</b>: quando vem, enriquece o atendimento.</p>
+    <p class="say">Uma chamada abre o atendimento. O <b>CPF é obrigatório</b> — é ele que dispara a consulta. O <b>vendedor é opcional</b> e, nesta entrega, apenas fica guardado.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
-        <svg viewBox="0 0 980 300" role="img"
-             aria-label="A chamada de identificação carimba o atendimento com o cliente e com quem atende. Tudo o que acontece depois — perfil pelo CPF e sugestões pela cesta — passa a carregar essa atribuição, o que consolida uma leitura de uso e conversão por vendedor.">
+        <svg viewBox="0 0 980 336" role="img"
+             aria-label="A identificação abre o atendimento com o CPF, obrigatório, e opcionalmente com o vendedor. O atendimento aberto alimenta o painel, que consulta e mostra perfil e histórico — é o que esta entrega faz. A leitura por vendedor, derivada do mesmo dado, é próxima etapa.">
           <defs>
             <marker id="vd-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
             </marker>
+            <marker id="vd-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" class="head-future"/>
+            </marker>
           </defs>
 
-          <rect class="n-brand" x="24" y="97" width="210" height="110" rx="12"/>
-          <circle class="c-brand" cx="66" cy="152" r="17"/>
-          <g class="g-brand" transform="translate(58 144)">
+          <rect class="n-brand" x="24" y="118" width="214" height="118" rx="12"/>
+          <circle class="c-brand" cx="66" cy="177" r="17"/>
+          <g class="g-brand" transform="translate(58 169)">
             <circle cx="8" cy="5" r="3.4"/>
             <path d="M2 16 a6 6 0 0 1 12 0"/>
           </g>
-          <text class="eyebrow eyebrow-b" x="96" y="132">CHAMADA 1</text>
-          <text class="title" x="96" y="154">Identificação</text>
-          <text class="sub" x="96" y="174">cliente + vendedor</text>
+          <text class="eyebrow eyebrow-b" x="96" y="152">CHAMADA 1</text>
+          <text class="title" x="96" y="176">Identificação</text>
+          <text class="sub" x="96" y="196">CPF obrigatório</text>
+          <text class="sub" x="96" y="214">vendedor opcional</text>
 
-          <line class="wire" x1="240" y1="152" x2="334" y2="152"/>
-          <line class="pulse" x1="240" y1="152" x2="334" y2="152" marker-end="url(#vd-a)"/>
-          <text class="lbl" x="287" y="122" text-anchor="middle">abre e</text>
-          <text class="lbl-soft" x="287" y="138" text-anchor="middle">carimba</text>
+          <line class="wire" x1="244" y1="177" x2="330" y2="177"/>
+          <line class="pulse" x1="244" y1="177" x2="330" y2="177" marker-end="url(#vd-a)"/>
+          <text class="lbl" x="287" y="158" text-anchor="middle">abre</text>
 
-          <rect class="n-neutral" x="340" y="52" width="272" height="200" rx="12"/>
-          <text class="eyebrow" x="360" y="82">ATENDIMENTO ABERTO</text>
-          <text class="title" x="360" y="106">Atendimento em curso</text>
-          <rect class="n-brand" x="360" y="120" width="152" height="24" rx="12"/>
-          <text class="lbl-note" x="436" y="136" text-anchor="middle">ANA SOUZA · #42</text>
-          <path class="wire" d="M360 166 H592" stroke-dasharray="4 4" stroke-width="1"/>
-          <text class="lbl-soft" x="360" y="192">cliente identificado pelo CPF</text>
-          <text class="lbl-soft" x="360" y="218">cesta → sugestões</text>
+          <rect class="n-neutral" x="336" y="104" width="224" height="146" rx="12"/>
+          <text class="eyebrow" x="356" y="134">ATENDIMENTO ABERTO</text>
+          <text class="title" x="356" y="158">Atendimento em curso</text>
+          <text class="sub" x="356" y="180">cliente identificado pelo CPF</text>
+          <rect class="n-future" x="356" y="196" width="152" height="24" rx="12"/>
+          <text class="lbl-note" x="432" y="212" text-anchor="middle">ANA SOUZA · #42</text>
+          <text class="sub" x="356" y="238">vendedor guardado, não lido</text>
 
-          <line class="wire" x1="618" y1="152" x2="722" y2="152"/>
-          <line class="pulse" x1="618" y1="152" x2="722" y2="152" marker-end="url(#vd-a)"/>
-          <text class="lbl" x="670" y="122" text-anchor="middle">consolida</text>
-          <text class="lbl-soft" x="670" y="138" text-anchor="middle">por vendedor</text>
+          <path class="wire" d="M566 177 C608 177, 614 122, 652 122"/>
+          <path class="pulse" d="M566 177 C608 177, 614 122, 652 122" marker-end="url(#vd-a)"/>
+          <text class="lbl" x="612" y="106" text-anchor="middle">consulta</text>
 
-          <rect class="n-cyan" x="728" y="52" width="228" height="200" rx="12"/>
-          <text class="eyebrow eyebrow-c" x="748" y="82">O QUE ISSO DESTRAVA</text>
-          <text class="title" x="748" y="106">Leitura por vendedor</text>
-          <text class="lbl-soft" x="748" y="142">Ana Souza</text>
-          <rect class="bar-brand" x="748" y="150" width="150" height="6" rx="3"/>
-          <text class="lbl-soft" x="748" y="184">Bruno L.</text>
-          <rect class="bar" x="748" y="192" width="104" height="6" rx="3"/>
-          <text class="lbl-soft" x="748" y="226">Carla M.</text>
-          <rect class="bar-dim" x="748" y="234" width="62" height="6" rx="3"/>
+          <rect class="n-brand" x="658" y="68" width="266" height="108" rx="12"/>
+          <text class="eyebrow eyebrow-b" x="678" y="98">NESTA ENTREGA</text>
+          <text class="title" x="678" y="122">Painel carrega sozinho</text>
+          <text class="sub" x="678" y="144">perfil e histórico na tela</text>
+
+          <path class="wire-future" d="M566 177 C608 177, 614 254, 652 254" marker-end="url(#vd-f)"/>
+          <text class="lbl-soft" x="612" y="284" text-anchor="middle">depois</text>
+
+          <rect class="n-future" x="658" y="200" width="266" height="108" rx="12"/>
+          <text class="lbl-note" x="678" y="230">PRÓXIMA ETAPA</text>
+          <text class="title-future" x="678" y="254">Leitura por vendedor</text>
+          <text class="sub" x="678" y="276">quem usa e quem converte</text>
         </svg>
       </div>
       <figcaption>
-        Cliente e vendedor chegam juntos porque servem ao mesmo momento: abrir o atendimento. O vendedor é <b>opcional</b> e não muda a tela — quando vem, ele <b>carimba o atendimento</b>, e é isso que transforma "quantas sugestões foram exibidas" em <b>quem usa e quem converte</b>. Sem o carimbo, o número existe mas não tem dono.
-      </figcaption>
+        Cliente e vendedor chegam juntos porque servem ao mesmo momento: abrir o atendimento. O que esta entrega faz é o caminho de cima — <b>o painel carrega sozinho</b>. O vendedor é opcional e fica guardado sem ser lido: o campo existe agora para que a leitura por vendedor, quando for construída, não exija nova rodada de integração.</figcaption>
     </figure>
 
     <div class="call-tag"><span class="badge cyan">Chamada 1</span><span>Identificação — ao capturar o CPF</span></div>
@@ -816,61 +824,57 @@
 
   <section>
     <h2>Itens da cesta</h2>
-    <p class="say">A cada item inserido, o PDV / Orçamento Balcão reenvia a venda em andamento. O CPF não se repete — o atendimento já foi aberto.</p>
+    <p class="say">A cada item inserido, o PDV / Orçamento Balcão reenvia a venda em andamento. Nesta entrega o CRM Radar <b>recebe e registra</b> — a sugestão a partir da cesta vem depois.</p>
 
     <figure class="glass wide">
       <div class="fig-scroll">
-        <svg viewBox="0 0 980 380" role="img"
-             aria-label="Duas fontes convergem: os itens da cesta, reenviados pelo PDV a cada inserção, e o histórico do cliente, consultado pelo CPF na nuvem Farmarcas. O CRM Radar cruza as duas e devolve sugestões no painel, atualizadas a cada item.">
+        <svg viewBox="0 0 980 330" role="img"
+             aria-label="A cesta enviada pelo PDV a cada inserção é recebida e registrada no atendimento — é o que esta entrega faz. O cruzamento com o histórico do cliente e as sugestões dele derivadas são a próxima etapa, e não exigem novo trabalho do fornecedor.">
           <defs>
             <marker id="cs-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" class="arrowhd"/>
             </marker>
+            <marker id="cs-f" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" class="head-future"/>
+            </marker>
           </defs>
 
-          <rect class="n-neutral" x="24" y="36" width="230" height="112" rx="12"/>
-          <text class="eyebrow" x="44" y="60">DO PDV / ORÇAMENTO BALCÃO</text>
-          <text class="title" x="44" y="84">Cesta em andamento</text>
-          <rect class="bar" x="44" y="96" width="150" height="7" rx="3.5"/>
-          <rect class="bar" x="44" y="110" width="124" height="7" rx="3.5"/>
-          <rect class="bar-brand" x="44" y="124" width="168" height="7" rx="3.5"/>
+          <text class="lbl-note" x="24" y="40">NESTA ENTREGA</text>
+          <text class="lbl-note" x="596" y="40">PRÓXIMA ETAPA</text>
+          <line class="divider" x1="566" y1="24" x2="566" y2="300"/>
 
-          <path class="wire" d="M260 92 C322 92, 326 168, 384 168"/>
-          <path class="pulse" d="M260 92 C322 92, 326 168, 384 168" marker-end="url(#cs-a)"/>
-          <text class="lbl" x="330" y="70" text-anchor="middle">os itens da cesta</text>
-          <text class="lbl-soft" x="330" y="86" text-anchor="middle">reenviados a cada inserção</text>
+          <rect class="n-neutral" x="24" y="112" width="222" height="118" rx="12"/>
+          <text class="eyebrow" x="44" y="140">DO PDV / ORÇAMENTO BALCÃO</text>
+          <text class="title" x="44" y="164">Cesta em andamento</text>
+          <rect class="bar" x="44" y="178" width="146" height="7" rx="3.5"/>
+          <rect class="bar" x="44" y="192" width="118" height="7" rx="3.5"/>
+          <rect class="bar-brand" x="44" y="206" width="164" height="7" rx="3.5"/>
 
-          <rect class="n-cyan" x="24" y="236" width="230" height="112" rx="12"/>
-          <text class="eyebrow eyebrow-c" x="44" y="260">DA NUVEM FARMARCAS</text>
-          <text class="title" x="44" y="284">Histórico do cliente</text>
-          <rect class="bar-cyan" x="44" y="296" width="140" height="7" rx="3.5"/>
-          <rect class="bar-cyan" x="44" y="310" width="168" height="7" rx="3.5"/>
-          <rect class="bar-cyan" x="44" y="324" width="112" height="7" rx="3.5"/>
+          <line class="wire" x1="252" y1="171" x2="334" y2="171"/>
+          <line class="pulse" x1="252" y1="171" x2="334" y2="171" marker-end="url(#cs-a)"/>
+          <text class="lbl" x="293" y="150" text-anchor="middle">a cada item</text>
 
-          <path class="wire" d="M260 292 C322 292, 326 216, 384 216"/>
-          <path class="pulse" d="M260 292 C322 292, 326 216, 384 216" marker-end="url(#cs-a)"/>
-          <text class="lbl" x="330" y="314" text-anchor="middle">o histórico do cliente</text>
-          <text class="lbl-soft" x="330" y="330" text-anchor="middle">consultado pelo CPF</text>
+          <rect class="n-brand" x="340" y="112" width="206" height="118" rx="12"/>
+          <text class="eyebrow eyebrow-b" x="360" y="140">O QUE É CONSTRUÍDO AGORA</text>
+          <text class="title" x="360" y="164">Cesta registrada</text>
+          <text class="sub" x="360" y="186">guardada no atendimento</text>
+          <text class="sub" x="360" y="206">a tela não muda</text>
 
-          <rect class="n-brand" x="390" y="132" width="200" height="120" rx="12"/>
-          <text class="eyebrow eyebrow-b" x="410" y="166">PROPOSTO</text>
-          <text class="title" x="410" y="192">Cruzamento</text>
-          <text class="sub" x="410" y="214">histórico × cesta</text>
+          <line class="wire-future" x1="552" y1="171" x2="646" y2="171" marker-end="url(#cs-f)"/>
 
-          <line class="wire" x1="596" y1="192" x2="720" y2="192"/>
-          <line class="pulse" x1="596" y1="192" x2="720" y2="192" marker-end="url(#cs-a)"/>
-          <text class="lbl" x="658" y="178" text-anchor="middle">sugestões</text>
-          <text class="lbl-soft" x="658" y="214" text-anchor="middle">atualizam a cada item</text>
+          <rect class="n-future" x="652" y="112" width="150" height="118" rx="12"/>
+          <text class="title-future" x="672" y="158">Cruzamento</text>
+          <text class="sub" x="672" y="180">cesta × histórico</text>
 
-          <rect class="n-neutral" x="726" y="132" width="230" height="120" rx="12"/>
-          <text class="eyebrow" x="746" y="166">NO PAINEL DE 400 PX</text>
-          <text class="title" x="746" y="192">Sugestões</text>
-          <text class="sub" x="746" y="214">para oferecer no balcão</text>
+          <line class="wire-future" x1="808" y1="171" x2="856" y2="171" marker-end="url(#cs-f)"/>
+
+          <rect class="n-future" x="862" y="112" width="94" height="118" rx="12"/>
+          <text class="title-future" x="882" y="158">Sugestão</text>
+          <text class="sub" x="882" y="180">no painel</text>
         </svg>
       </div>
       <figcaption>
-        O ganho não está em nenhuma das fontes isoladas, e sim no encontro. O histórico já existe; a cesta o operador já vê. <b>Cruzar as duas em tempo real</b> é o que produz uma sugestão que serve àquele cliente e àquela venda.
-      </figcaption>
+        A cesta chega e fica registrada no atendimento — nada muda na tela por enquanto. O canal é construído agora por um motivo prático: <b>o fornecedor integra uma vez só</b>. Quando o cruzamento com o histórico for construído, o dado já estará chegando, sem pedir nova rodada de trabalho à Alpha7.</figcaption>
     </figure>
 
     <div class="call-tag"><span class="badge cyan">Chamada 2</span><span>Itens da cesta — a cada item inserido</span></div>
@@ -899,7 +903,7 @@
     </div>
 
     <div class="decided">
-      <p><b>Definido.</b> As sugestões são sempre exibidas no painel do CRM Radar, nunca devolvidas para o PDV / Orçamento Balcão exibir — a resposta não carrega dado de cliente.</p>
+      <p><b>Definido.</b> A resposta não carrega dado de cliente. Quando as sugestões existirem, serão exibidas no painel do CRM Radar — nunca devolvidas para o PDV / Orçamento Balcão exibir.</p>
       <p><b>Definido.</b> Se a cesta chegar sem um atendimento aberto, a chamada é ignorada: nada aparece na tela e o PDV não recebe erro.</p>
     </div>
   </section>
